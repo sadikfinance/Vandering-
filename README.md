@@ -1,23 +1,27 @@
 # VANDERING — The Whole World Is Your Market
 
-Responsive static website prototype for a product-discovery and affiliate marketplace.
+Updated social-commerce / affiliate product-discovery storefront.
 
-## Files
-- `index.html` — homepage, category navigation, searchable sample catalogue, retailer directory, how-it-works and FAQ.
-- `policies.html` — starter policy outlines requiring legal and operational review.
+## Current files
+- `index.html`: responsive storefront, category filters, sample product catalogue, product detail modal, retailer-specific purchase messaging, share action and browser-local review demo.
+- `admin.html`: admin dashboard setup page. It is deliberately not a working login yet.
+- `policies.html`: starter policy outlines; review before production.
+
+## Important current limitations
+- Product cards are sample data in the JavaScript array in `index.html`. Their prices and discounts are illustrative.
+- Retailer URLs are blank placeholders. Add only your approved affiliate tracking links before enabling purchase buttons.
+- Reviews are stored only in the visitor's current browser in this prototype. They are not public or shared between devices.
+- The admin page is a setup placeholder, not authentication. Do not use a client-only password check for admin access.
+
+## Activate real admin and catalogue
+Connect Supabase Auth, PostgreSQL and Storage. Add server-enforced Row Level Security policies so only authorised admin accounts can insert/update/delete products and moderate reviews. Customers should only be able to submit reviews under controlled policies. Never put a Supabase service-role key in browser code.
 
 ## GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch **main** and folder **/(root)**, then save.
-4. Wait for GitHub Pages to finish publishing.
+Repository Settings → Pages → Deploy from a branch → main → /(root) → Save.
+Expected URL: https://sadikfinance.github.io/Vandering-/
 
-Expected site address: https://sadikfinance.github.io/Vandering-/ . Confirm publication in Settings → Pages.
-
-## Before launch
-- Replace the example contact address `hello@vandering.example` with a monitored address.
-- Obtain approval for each affiliate programme and add only the exact tracking URLs supplied by that programme.
-- Do not claim retailer partnerships or use retailer logos without approval.
-- Connect and test live product, price, stock and offer data; current product cards are samples.
-- Complete privacy, terms, cookie and affiliate disclosures for the actual operation and applicable Indian requirements.
-- Retailers handle checkout, payment, shipping, customer service, returns and refunds.
+## Affiliate and consumer transparency
+- Clearly label affiliate links and potential commissions.
+- Buy buttons should say “Buy on [retailer]” and explain that checkout, payment, delivery, returns and refunds happen with that retailer.
+- Verify prices, variants and availability on retailer pages; prices can change.
+- Do not claim retailer partnerships or use retailer logos without permission.

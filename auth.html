@@ -24,6 +24,6 @@
  });
  document.getElementById('googleBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth.html'}});if(error)say(error.message)};
  document.getElementById('resetBtn').onclick=async()=>{const email=document.getElementById('email').value.trim();if(!email){say('Enter your email address first.');return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/auth.html'});say(error?error.message:'If an account exists for this email, a reset link will be sent.',!error)};
- sb.auth.getSession().then(({data})=>{if(data.session){location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'index.html'}});
+ sb.auth.getSession().then(({data})=>{if(data.session){say('You are already signed in. You can continue shopping.',true);const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='Continue shopping';b.onclick=()=>location.href='index.html';form.insertAdjacentElement('afterend',b);const out=document.createElement('button');out.type='button';out.className='btn alt';out.textContent='Sign out';out.onclick=async()=>{await sb.auth.signOut();say('You have signed out. You can now sign in with another account.',true);b.remove();out.remove()};form.insertAdjacentElement('afterend',out)}});
 })();
 </script></body></html>

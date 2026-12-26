@@ -6,26 +6,28 @@
 <style>
 :root{--ink:#17232d;--muted:#68747d;--line:#e7eaed;--green:#28634f;--navy:#172b3a;--paper:#f7f8fa}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.75 'Arial',sans-serif;background:#fff}a{color:var(--green)}header{padding:18px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;background:#ffffffed}header strong{font-size:18px;letter-spacing:.14em;color:var(--navy)}nav{display:flex;gap:20px;font-size:13px}nav a{text-decoration:none;color:var(--ink)}main{max-width:1060px;margin:auto;padding:52px 24px 70px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:bold;color:var(--green)}h1,h2,h3{font-family:Arial,sans-serif;line-height:1.25}h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.04em;margin:12px 0}h2{font-size:25px;margin:0 0 13px}h3{font-size:17px;margin:20px 0 5px}p,li{color:#4d5a63}.intro{max-width:760px;font-size:16px}.notice{background:#f0f4f1;border-left:3px solid var(--green);padding:15px 18px;font-size:13px;margin:25px 0 34px}.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:25px 0 50px}.toc a{padding:13px 15px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);font-size:13px}.article{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:85px}.article p{margin:9px 0}.article ul{padding-left:22px}.takeaway{font-size:13px;background:#f7f8fa;padding:12px 15px;border-radius:4px}.footer{background:var(--navy);color:#fff;padding:24px 7%;font-size:12px}.footer a{color:#d9e8e1}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap;gap:12px}.toc{grid-template-columns:1fr}main{padding:38px 20px}}
 </style><style>
-*{-webkit-tap-highlight-color:transparent}
-button,a{ -webkit-tap-highlight-color:transparent}
-.header .menu-trigger{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;padding:8px}
-.site-drawer{position:fixed;inset:0;background:#0007;z-index:50;display:none}.site-drawer.open{display:block}.drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(340px,88vw);background:var(--surface,#fff);color:var(--ink,#171918);padding:25px;box-shadow:-10px 0 35px #0002;overflow:auto}.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.drawer-close{border:0;background:transparent;color:inherit;font-size:26px}.drawer-links{display:grid;gap:0}.drawer-links a{padding:13px 0;border-bottom:1px solid var(--line,#e9eae7);font-size:13px}.theme-row{display:flex;align-items:center;justify-content:space-between;padding:18px 0;margin-top:10px;font-size:13px}.theme-toggle{border:1px solid var(--line,#ddd);background:var(--card,#f4f4f0);color:var(--ink,#171918);padding:10px 14px;border-radius:22px;font-size:11px;cursor:pointer}
-body.dark-theme{--ink:#f0f0ed;--muted:#a5aaa5;--line:#343a36;--green:#a8c2ad;background:#141815;color:#f0f0ed}
-body.dark-theme .header,body.dark-theme .drawer-panel,body.dark-theme .modalbox{background:#1c221e;color:#f0f0ed;border-color:#343a36}
-body.dark-theme .topline{background:#101411;color:#d9e1d9}
-body.dark-theme .wrap,body.dark-theme main{background:#141815;color:#f0f0ed}
-body.dark-theme .sectionhead p,body.dark-theme .sidebar,body.dark-theme .sidegroup a,body.dark-theme .product .meta,body.dark-theme .detail p{color:#a5aaa5}
-body.dark-theme .search,body.dark-theme .toolbar select,body.dark-theme .buyline a,body.dark-theme .heart{background:#252c27;color:#f0f0ed;border-color:#3b443d}
-body.dark-theme .product .photo,body.dark-theme .rec img{background:#252c27}
-body.dark-theme .newsletter{background:#252c27}
-body.dark-theme .footer{background:#101411;color:#eee;border-color:#343a36}
-body.dark-theme .footlinks a,body.dark-theme .footer p{color:#adb5ae}
-body.dark-theme .notice{background:#252c27;color:#c5cbc5}
-body.dark-theme .intro{background:#1c221e;color:#f0f0ed}
-body.dark-theme .intro p{color:#b6bdb7}
-body.dark-theme .panel{border-color:#343a36}
-@media(min-width:761px){.header .menu-trigger{display:inline-flex}}
-@media(max-width:760px){.header{gap:8px}.header .menu-trigger{display:inline-flex}.header .actions{margin-left:auto}}
+html,body{min-height:100%;}*{-webkit-tap-highlight-color:transparent!important}
+body.dark-theme{background:#111612!important;color:#f2f3ef!important;color-scheme:dark}
+body.dark-theme main,body.dark-theme section.wrap,body.dark-theme .wrap{background:#111612!important;color:#f2f3ef!important}
+body.dark-theme header,body.dark-theme .header,body.dark-theme .drawer-panel,body.dark-theme .modalbox{background:#1b241e!important;color:#f2f3ef!important;border-color:#344238!important}
+body.dark-theme .topline{background:#0b100d!important;color:#e1e9e1!important}
+body.dark-theme .sectionhead h2,body.dark-theme .product h3,body.dark-theme .detail h1,body.dark-theme .drawer-panel strong{color:#f2f3ef!important}
+body.dark-theme .sectionhead p,body.dark-theme .sidebar,body.dark-theme .sidegroup a,body.dark-theme .product .meta,body.dark-theme .detail p,body.dark-theme .footer p{color:#b1bcb3!important}
+body.dark-theme .search,body.dark-theme select,body.dark-theme .buyline a,body.dark-theme .heart,body.dark-theme .theme-toggle{background:#263229!important;color:#f2f3ef!important;border-color:#405044!important}
+body.dark-theme .product .photo,body.dark-theme .rec img{background:#222d25!important}
+body.dark-theme .newsletter{background:#202a23!important;color:#f2f3ef!important}
+body.dark-theme .footer{background:#0b100d!important;color:#f2f3ef!important;border-color:#344238!important}
+body.dark-theme .footlinks a{color:#c0c9c1!important}
+body.dark-theme .notice{background:#202a23!important;color:#d0d8d1!important}
+body.dark-theme .pill{background:#dbe8dc!important;color:#142019!important}
+body.dark-theme .site-drawer{background:#0009!important}
+body.dark-theme .drawer-links a{color:#e7eee8!important;border-color:#344238!important}
+body.dark-theme .drawer-close{color:#fff!important}
+body.dark-theme .category{color:white}
+body.dark-theme .card{background:#1b241e!important;border-color:#344238!important}
+body.dark-theme .note{background:#202a23!important;color:#d0d8d1!important}
+body.dark-theme a{color:inherit}
+.header .menu-trigger{display:inline-flex!important;align-items:center;justify-content:center;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;padding:8px}
 </style></head><body>
 <header><a href="index.html" style="text-decoration:none"><strong>VANDERING</strong></a><nav><a href="index.html">Shop</a><a href="guides.html">Buying Guides</a><a href="policies.html">Policies</a></nav><button class="menu-trigger" id="menuTrigger" aria-label="Open menu">☰</button></header><div class="site-drawer" id="siteDrawer" aria-hidden="true"><aside class="drawer-panel"><div class="drawer-top"><strong>VANDERING MENU</strong><button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button></div><nav class="drawer-links"><a href="index.html">Home</a><a href="fashion.html">Fashion</a><a href="footwear.html">Footwear</a><a href="beauty.html">Beauty & Personal Care</a><a href="electronics.html">Electronics</a><a href="guides.html">Buying Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="policies.html">Policies</a></nav><div class="theme-row"><span>Appearance</span><button class="theme-toggle" id="themeToggle">Dark theme</button></div></aside></div>
 <main><div class="eyebrow">THE VANDERING FIELD GUIDE</div><h1>Shop smarter. Choose with confidence.</h1>
@@ -76,4 +78,31 @@ body.dark-theme .panel{border-color:#343a36}
 <p class="takeaway"><b>Practical rule:</b> Never rely on a deal headline alone. Confirm the seller, exact product, total price and return terms on the retailer's checkout flow.</p></article>
 <p><a href="index.html">Home</a> · <a href="fashion.html">Fashion</a> · <a href="footwear.html">Footwear</a> · <a href="beauty.html">Beauty</a> · <a href="electronics.html">Electronics</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="policies.html">Policies</a></p></main>
 <footer class="footer">© 2026 VANDERING · The Whole World Is Your Market. <a href="index.html">Home</a> · <a href="policies.html">Policies and disclosures</a> · <a href="contact.html">Contact</a></footer>
-<script>(function(){const body=document.body,drawer=document.getElementById('siteDrawer'),open=document.getElementById('menuTrigger'),close=document.getElementById('drawerClose'),toggle=document.getElementById('themeToggle');function apply(mode){body.classList.toggle('dark-theme',mode==='dark');if(toggle)toggle.textContent=mode==='dark'?'Light theme':'Dark theme';}let saved='light';try{saved=localStorage.getItem('vand_theme')||'light'}catch(e){}apply(saved);if(open&&drawer)open.addEventListener('click',()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')});function shut(){if(drawer){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}}if(close)close.addEventListener('click',shut);if(drawer)drawer.addEventListener('click',e=>{if(e.target===drawer)shut()});if(toggle)toggle.addEventListener('click',()=>{const mode=body.classList.contains('dark-theme')?'light':'dark';apply(mode);try{localStorage.setItem('vand_theme',mode)}catch(e){}});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()})})();</script></body></html>
+<script>
+(function(){
+ const body=document.body;
+ const drawer=document.getElementById('siteDrawer');
+ const openButton=document.getElementById('menuTrigger');
+ const closeButton=document.getElementById('drawerClose');
+ const toggle=document.getElementById('themeToggle');
+ function applyTheme(mode){
+   const dark=mode==='dark';
+   body.classList.toggle('dark-theme',dark);
+   document.documentElement.style.colorScheme=dark?'dark':'light';
+   if(toggle){toggle.textContent=dark?'Switch to light theme':'Switch to dark theme';toggle.setAttribute('aria-pressed',String(dark));}
+ }
+ let saved='light';
+ try{saved=localStorage.getItem('vand_theme')||'light';}catch(e){}
+ applyTheme(saved);
+ if(openButton&&drawer)openButton.addEventListener('click',function(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');});
+ function closeMenu(){if(drawer){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');}}
+ if(closeButton)closeButton.addEventListener('click',closeMenu);
+ if(drawer)drawer.addEventListener('click',function(e){if(e.target===drawer)closeMenu();});
+ if(toggle)toggle.addEventListener('click',function(){
+   const mode=body.classList.contains('dark-theme')?'light':'dark';
+   applyTheme(mode);
+   try{localStorage.setItem('vand_theme',mode);}catch(e){}
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+})();
+</script></body></html>

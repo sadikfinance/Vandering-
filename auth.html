@@ -20,10 +20,10 @@
  form.addEventListener('submit',async e=>{e.preventDefault();say('Working…');const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;let result;
  if(mode==='signup'){result=await sb.auth.signUp({email,password,options:{data:{display_name:document.getElementById('name').value.trim()},emailRedirectTo:location.origin+'/auth.html'}});if(!result.error&&!result.data.session){say('Account created. Check your email to confirm your address, then sign in.',true);return}}
  else result=await sb.auth.signInWithPassword({email,password});
- if(result.error){say(result.error.message);return}say('Signed in successfully.',true);location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'index.html';
+ if(result.error){say(result.error.message);return}say('Signed in successfully.',true);location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'account.html';
  });
  document.getElementById('googleBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth.html'}});if(error)say(error.message)};
  document.getElementById('resetBtn').onclick=async()=>{const email=document.getElementById('email').value.trim();if(!email){say('Enter your email address first.');return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/auth.html'});say(error?error.message:'If an account exists for this email, a reset link will be sent.',!error)};
- sb.auth.getSession().then(({data})=>{if(data.session){location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'index.html'}});
+ sb.auth.getSession().then(({data})=>{if(data.session){location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'account.html'}});
 })();
 </script></body></html>

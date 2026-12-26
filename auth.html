@@ -11,6 +11,7 @@
 <button class="btn alt" id="googleBtn" type="button">Continue with Google</button><button class="btn alt hidden" id="resetBtn" type="button">Send password reset email</button><div class="status" id="status" role="status" aria-live="polite"></div><p class="muted">By continuing, you agree to our website terms and privacy policy.</p></main><footer class="foot">VANDERING · The Whole World Is Your Market</footer>
 <script>
 (() => {
+ const SITE_URL='https://vandering.github.io';
  const sb=window.vandSupabase, form=document.getElementById('authForm'), status=document.getElementById('status');
  if(!sb){status.textContent='Connection could not load. Refresh this page and try again.';return}
  let mode='login';
@@ -18,11 +19,11 @@
  const setMode=m=>{mode=m;const signup=m==='signup';document.getElementById('loginTab').classList.toggle('active',!signup);document.getElementById('signupTab').classList.toggle('active',signup);document.getElementById('nameField').classList.toggle('hidden',!signup);document.getElementById('resetBtn').classList.toggle('hidden',signup);document.getElementById('heading').textContent=signup?'Create your account.':'Welcome back.';document.getElementById('intro').textContent=signup?'Join VANDERING to save favourites and keep your finds together.':'Sign in to save favourites and manage your account.';document.getElementById('submitBtn').textContent=signup?'Create account':'Sign in';document.getElementById('password').autocomplete=signup?'new-password':'current-password';say('')};
  document.getElementById('loginTab').onclick=()=>setMode('login');document.getElementById('signupTab').onclick=()=>setMode('signup');
  form.addEventListener('submit',async e=>{e.preventDefault();say('Working…');const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;let result;
- if(mode==='signup'){result=await sb.auth.signUp({email,password,options:{data:{display_name:document.getElementById('name').value.trim()},emailRedirectTo:location.origin+'/auth.html'}});if(!result.error&&!result.data.session){say('Account created. Check your email to confirm your address, then sign in.',true);return}}
+ if(mode==='signup'){result=await sb.auth.signUp({email,password,options:{data:{display_name:document.getElementById('name').value.trim()},emailRedirectTo:SITE_URL+'/auth.html'}});if(!result.error&&!result.data.session){say('Account created. Check your email to confirm your address, then sign in.',true);return}}
  else result=await sb.auth.signInWithPassword({email,password});
  if(result.error){say(result.error.message);return}say('Signed in successfully.',true);location.href=new URLSearchParams(location.search).get('next')==='admin'?'admin.html':'index.html';
  });
- document.getElementById('googleBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/auth.html'}});if(error)say(error.message)};
+ document.getElementById('googleBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL+'/auth.html'}});if(error)say(error.message)};
  document.getElementById('resetBtn').onclick=async()=>{const email=document.getElementById('email').value.trim();if(!email){say('Enter your email address first.');return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/auth.html'});say(error?error.message:'If an account exists for this email, a reset link will be sent.',!error)};
  sb.auth.getSession().then(({data})=>{if(data.session){say('You are already signed in. You can continue shopping.',true);const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='Continue shopping';b.onclick=()=>location.href='index.html';form.insertAdjacentElement('afterend',b);const out=document.createElement('button');out.type='button';out.className='btn alt';out.textContent='Sign out';out.onclick=async()=>{await sb.auth.signOut();say('You have signed out. You can now sign in with another account.',true);b.remove();out.remove()};form.insertAdjacentElement('afterend',out)}});
 })();
